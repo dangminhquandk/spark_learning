@@ -19,7 +19,7 @@ Không gian nghiên cứu khoa học về **Apache Spark Engine** và **Data Pro
 | [`docs/archive/`](docs/archive/) | Bản nháp và báo cáo cũ được lưu trữ đối chiếu. |
 | [`scripts/`](scripts/) | Script sinh và kiểm thử Visualizer (`build_visualizer.py`, `verify_visualizer.js`). |
 | [`infra/`](infra/) | Cấu hình môi trường container (`Dockerfile`, `docker-compose.yml`). |
-| [`repos/`](repos/) | Mã nguồn các hệ thống nghiên cứu (Titian, PRISM, Spark 1.3.0, GraphFrames, legacy forks — *git-ignored*). |
+| [`repos/`](repos/) | Mã nguồn các hệ thống nghiên cứu (Titian 4.1, PRISM, Spark 1.3.0, Spark 4.1.2, GraphFrames, ProvSQL, legacy forks — *git-ignored*). |
 
 ---
 

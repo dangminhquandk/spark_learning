@@ -49,6 +49,7 @@ cd repos/titian-spark-provenance
 sbt -batch -java-home "$JAVA_HOME" "testOnly org.apache.spark.sql.lineage.SQLLineageSuite"
 ```
 
-### Lưu ý về Local-Cluster Tests (`ClusterLineageSuite`)
+### Lưu ý về Local-Cluster Tests (`ClusterLineageSuite`) & Docker
 - Các suite đơn máy (`SQLLineage*`, `LineageSuite`, `BigSift*`) tự kéo artifact Spark `4.1.2` qua `sbt`/Coursier và chạy trực tiếp không cần cài thêm Spark tarball.
-- Riêng `ClusterLineageSuite` (khởi chạy JVM executor qua Spark launcher) cần một bản phân phối nhị phân Spark `4.1.2` đầy đủ tại biến môi trường `SPARK_HOME` (trên `titian-spark-provenance`, `build.sbt` trỏ mặc định vào `tools/spark-4.1.2-bin-hadoop3`).
+- Riêng `ClusterLineageSuite` (khởi chạy JVM executor qua Spark launcher) cần một bản phân phối nhị phân Spark `4.1.2` đầy đủ tại biến môi trường `SPARK_HOME` (trên `titian-spark-provenance`, `build.sbt` trỏ mặc định vào `tools/spark-4.1.2-bin-hadoop3` — thư mục này bị git-ignore và không đi kèm sẵn, chỉ cần tải Spark tarball khi muốn chạy cluster suite).
+- Để chạy nhanh môi trường notebook/cluster Spark `4.1.2` tái lập bằng Docker, có thể dùng cấu hình đi kèm trong [`../repos/prism-spark-provenance/demo/docker-compose.yml`](../repos/prism-spark-provenance/demo/docker-compose.yml) hoặc [`../repos/titian-spark-provenance/docker/Dockerfile`](../repos/titian-spark-provenance/docker/Dockerfile) (hoặc [`../infra/docker-compose.yml`](../infra/docker-compose.yml) ở root workspace).
