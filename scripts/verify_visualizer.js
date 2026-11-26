@@ -1,13 +1,18 @@
 const { spawn } = require('child_process');
+const path = require('path');
+const { pathToFileURL } = require('url');
 
 async function run() {
   const chromePath = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+  const visualizerUrl = pathToFileURL(
+    path.resolve(__dirname, '..', 'docs', 'architecture', 'spark_execution_visualizer.html')
+  ).href;
   const args = [
     '--headless=new',
     '--remote-debugging-port=9222',
     '--disable-gpu',
     '--no-sandbox',
-    'file:///Users/quandkh/Documents/Research Hub/spark_learning/docs/architecture/spark_execution_visualizer.html'
+    visualizerUrl
   ];
   const chrome = spawn(chromePath, args);
 

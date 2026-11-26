@@ -2,8 +2,8 @@
 
 > **Người thực hiện:** Đặng Minh Quân**Giảng viên hướng dẫn:** TS. Trần Văn Đặng**Không gian nghiên cứu:** `spark_learning`**Tài liệu tham chiếu học thuật:**
 >
-> 1. *Spark SQL: Relational Data Processing in Spark* (ACM SIGMOD 2015, Michael Armbrust et al.) — [`paper/sigmod_spark_sql.pdf`](<file:///Users/quandkh/Documents/Research%20Hub/spark_learning/paper/sigmod_spark_sql.pdf>)
-> 2. *Titian: Data Provenance Support in Large-Scale Distributed Systems* (VLDB 2016, Matteo Interlandi et al.) — [`paper/Data%20Provenance%20Support%20in%20Spark.pdf`](<file:///Users/quandkh/Documents/Research%20Hub/spark_learning/paper/Data%20Provenance%20Support%20in%20Spark.pdf>)
+> 1. *Spark SQL: Relational Data Processing in Spark* (ACM SIGMOD 2015, Michael Armbrust et al.) — [`SparkSQL_SIGMOD2015_RelationalDataProcessing.pdf`](<file:///Users/quandkh/Documents/Research%20Hub/spark_learning/papers/01_spark_engine/SparkSQL_SIGMOD2015_RelationalDataProcessing.pdf>)
+> 2. *Titian: Data Provenance Support in Large-Scale Distributed Systems* (VLDB 2016, Matteo Interlandi et al.) — [`Titian_VLDB2016_DataProvenanceSpark.pdf`](<file:///Users/quandkh/Documents/Research%20Hub/spark_learning/papers/02_provenance_debugging/Titian_VLDB2016_DataProvenanceSpark.pdf>)
 > 3. **Mã nguồn hệ thống đối chiếu trực tiếp:**
 >    - Apache Spark v1.3.0: [`repos/spark-1.3.0/`](<file:///Users/quandkh/Documents/Research%20Hub/spark_learning/repos/spark-1.3.0/>)
 >    - Titian Provenance Engine: [`repos/titian-spark-provenance/`](<file:///Users/quandkh/Documents/Research%20Hub/spark_learning/repos/titian-spark-provenance/>)

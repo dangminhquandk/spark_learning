@@ -4,19 +4,26 @@
 
 ### `docs/reports/` — Báo cáo nghiên cứu chính thức
 - **Titian (VLDB 2016):**
-  - [báo cáo.md](reports/báo%20cáo.md) (kèm [báo cáo.pdf](reports/báo%20cáo.pdf)) — Tóm tắt điều hành, trả lời câu hỏi về GraphFrames và đối chiếu mã nguồn Titian.
+  - [Titian_VLDB2016_Executive_Brief.md](reports/Titian_VLDB2016_Executive_Brief.md) (kèm [Titian_VLDB2016_Executive_Brief.pdf](reports/Titian_VLDB2016_Executive_Brief.pdf)) — Tóm tắt điều hành, trả lời câu hỏi về GraphFrames và đối chiếu mã nguồn Titian.
   - [Titian_VLDB2016_Research_Report.md](reports/Titian_VLDB2016_Research_Report.md) — Báo cáo kỹ thuật đầy đủ về Titian 2015/2016.
 - **Spark SQL (SIGMOD 2015) & Tiến hóa tới Spark 4:**
-  - [SPARK_DEEP_RESEARCH_REPORT.md](reports/SPARK_DEEP_RESEARCH_REPORT.md) — Tổng hợp & phản biện tiến hóa Spark (NSDI '12 → SIGMOD '15 → Spark 4.0.4).
-  - [spark_sql_dataframe_vs_rdd_and_titian_lineage.md](reports/spark_sql_dataframe_vs_rdd_and_titian_lineage.md) — Phân tích DataFrame vs. RDD và nút thắt mang Titian sang Catalyst.
+  - [Spark_Evolution_Deep_Research_Report.md](reports/Spark_Evolution_Deep_Research_Report.md) — Tổng hợp & phản biện tiến hóa Spark (NSDI '12 → SIGMOD '15 → Spark 4.0.4).
+  - [SparkSQL_DataFrame_vs_RDD_Lineage.md](reports/SparkSQL_DataFrame_vs_RDD_Lineage.md) — Phân tích DataFrame vs. RDD và nút thắt mang Titian sang Catalyst.
+
+### `docs/reading_notes/` — Bản dịch, đặc tả & ghi chú đọc bài báo
+- [PRISM_SoCC2026_Spec.md](reading_notes/PRISM_SoCC2026_Spec.md) — Đặc tả & tổng hợp lý thuyết PRISM (SoCC '26).
+- [SparkSQL_SIGMOD2015_VN.md](reading_notes/SparkSQL_SIGMOD2015_VN.md) — Bản dịch & chú giải Spark SQL (SIGMOD '15).
+- [Titian_VLDB2016_VN.md](reading_notes/Titian_VLDB2016_VN.md) — Bản dịch & chú giải Titian (VLDB '16).
+- [scratch_notes.md](reading_notes/scratch_notes.md) — Ghi chú nhanh trong quá trình đọc mã nguồn.
 
 ### `docs/architecture/` — Bản đồ mã nguồn & Công cụ trực quan
 - [SparkSQL_Codebase_Mapping.md](architecture/SparkSQL_Codebase_Mapping.md) — Ánh xạ 1-1 bài báo SIGMOD '15 sang `repos/spark-1.3.0/`.
-- [spark_execution_visualizer.html](architecture/spark_execution_visualizer.html) — Trình minh họa tương tác các pha biên dịch Spark SQL / Catalyst (tạo bởi `../build_visualizer.py`).
+- [spark_execution_visualizer.html](architecture/spark_execution_visualizer.html) — Trình minh họa tương tác các pha biên dịch Spark SQL / Catalyst (tạo bởi [`../scripts/build_visualizer.py`](../scripts/build_visualizer.py)).
 
 ### `docs/archive/` — Bản nháp & tài liệu cũ đã thay thế
-- [SparkSQL_SIGMOD2015_Research_Report.md](archive/SparkSQL_SIGMOD2015_Research_Report.md) — Bản báo cáo Spark SQL cũ (đã được cập nhật/thay thế bởi `SPARK_DEEP_RESEARCH_REPORT.md`).
+- [SparkSQL_SIGMOD2015_Research_Report.md](archive/SparkSQL_SIGMOD2015_Research_Report.md) — Bản báo cáo Spark SQL cũ (đã được cập nhật/thay thế bởi `Spark_Evolution_Deep_Research_Report.md`).
 - [TITIAN_to_PRISM_draft.txt](archive/TITIAN_to_PRISM_draft.txt) — Bản nháp cũ từng nằm untracked trong `repos/prism-spark-provenance/`.
+- [bigdata_vs_cpp_debugging_draft.txt](archive/bigdata_vs_cpp_debugging_draft.txt) — Ghi chú so sánh gỡ lỗi Big Data vs C++.
 
 ---
 

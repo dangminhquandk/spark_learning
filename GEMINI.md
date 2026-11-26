@@ -52,4 +52,4 @@ Khi tiếp cận bất kỳ bài báo khoa học nào, Agent phải cùng ngư�
 * **Trọng tâm hiện tại:**
   * **Titian (VLDB 2016):** Đã hoàn tất và thực thi kiểm thử thành công trên repo.
   * **Spark SQL (SIGMOD 2015):** Trọng tâm nghiên cứu để trả lời câu hỏi: *DataFrame khác RDD thế nào dưới góc nhìn Spark Engine, và nút thắt cốt tử khi mang ý tưởng phả hệ của Titian sang DataFrame là gì?*
-  * **PRISM (ACM SoCC '26):** Đã xuất bản chính thức (`paper/PRISM.pdf`, repo `repos/prism-spark-provenance`, DOI: `10.1145/3828161.3857899`) — thuộc phạm vi nghiên cứu chính thức, kế tiếp mạch Titian và Spark SQL.
+  * **PRISM (ACM SoCC '26):** Đã xuất bản chính thức (`papers/02_provenance_debugging/PRISM_SoCC2026_FineGrainedUDFProvenance.pdf`, repo `repos/prism-spark-provenance`, DOI: `10.1145/3828161.3857899`) — thuộc phạm vi nghiên cứu chính thức, kế tiếp mạch Titian và Spark SQL.

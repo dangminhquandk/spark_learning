@@ -197,7 +197,7 @@ dep match {
 
 #### 2. Bí mật Zero-Overhead nội bộ Stage: Biến lướt `TaskContextImpl.currentInputId`
 
-![Act 2: Minh họa kiến trúc trong 1 Stage & Bộ nhớ Worker RAM](images/act2_stage1_worker_ram.png)
+![Act 2: Minh họa kiến trúc trong 1 Stage & Bộ nhớ Worker RAM](assets/act2_stage1_worker_ram.png)
 
 Để theo dõi bản ghi trong cùng một Stage mà không cần chèn Tap, Matteo Interlandi đã sửa đổi trực tiếp nhân Spark tại file [`TaskContextImpl.scala`](../../repos/legacy/titian-2015-legacy/core/src/main/scala/org/apache/spark/TaskContextImpl.scala) (dòng 61–65):
 

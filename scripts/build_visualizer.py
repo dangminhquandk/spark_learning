@@ -8,7 +8,8 @@ Generates docs/architecture/spark_execution_visualizer.html
 import os
 import json
 
-OUTPUT_FILE = "/Users/quandkh/Documents/Research Hub/spark_learning/docs/architecture/spark_execution_visualizer.html"
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUTPUT_FILE = os.path.join(ROOT_DIR, "docs", "architecture", "spark_execution_visualizer.html")
 
 # Phase Data definition
 PHASES_DATA = [

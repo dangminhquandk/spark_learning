@@ -12,7 +12,7 @@
   * Dữ liệu chạy nguyên bản trên pipeline tính toán (không bị phình to).
   * Phả hệ chỉ được ghi nhận tại các ranh giới Shuffle, nén bằng `RoaringBitmap`, lưu phân tán xuống tại `BlockManager` cục bộ.
   * **Kết quả:** Overhead $< 30\%$, truy vết ngược ~ ms
-  * ![1793518265562](image/Titian_VLDB2016_Executive_Brief/1793518265562.png)
+  * ![1793518265562](assets/1793518265562.png)
 
 ```scala
 val lc = new LineageContext(new SparkContext(...))
@@ -54,7 +54,7 @@ counts.getLineage()
       .show()
 ```
 
-![Act 2: Minh họa kiến trúc trong 1 Stage & Bộ nhớ Worker RAM](<images/Screenshot 2026-11-01 at 14.15.40.png>)
+![Act 2: Minh họa kiến trúc trong 1 Stage & Bộ nhớ Worker RAM](assets/screenshot_2026-11-01_141540.png)
 
 ### 1. Trong 1 stage
 

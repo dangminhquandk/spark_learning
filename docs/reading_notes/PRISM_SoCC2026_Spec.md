@@ -4,7 +4,7 @@
 > **Author:** Muhammad Ali Gulzar (Virginia Tech - SEED Lab)
 > **Conference:** Proceedings of the ACM Symposium on Cloud Computing (**SoCC '26**), November 18–20, 2026, Singapore.
 > **DOI:** [10.1145/3828161.3857899](https://doi.org/10.1145/3828161.3857899)
-> **Repository:** [`repos/prism-spark-provenance`](../repos/prism-spark-provenance)
+> **Repository:** [`repos/prism-spark-provenance`](../../repos/prism-spark-provenance)
 
 ---
 

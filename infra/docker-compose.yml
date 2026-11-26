@@ -1,9 +1,11 @@
 services:
   spark-lab:
-    build: .
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
     container_name: spark_graph_lab
     volumes:
-      - .:/app
+      - ..:/app
     ports:
       - "4040:4040"
       - "8888:8888"

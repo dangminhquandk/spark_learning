@@ -27,7 +27,8 @@ spark-warehouse/
 derby.log
 
 # Reference materials & heavy assets
-self-study books/
+books/
+personal/
 Mini - Prj/
 
 # External cloned research repos & local toolchains

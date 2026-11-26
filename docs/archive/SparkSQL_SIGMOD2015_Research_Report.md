@@ -4,7 +4,7 @@
 > **Tác giả:** Michael Armbrust, Reynold S. Xin, Cheng Lian, Yin Huai, Davies Liu, Joseph K. Bradley, Xiangrui Meng, Tomer Kaftan, Michael J. Franklin, Ali Ghodsi, Matei Zaharia  
 > **Đơn vị công tác:** Databricks Inc., UC Berkeley AMPLab, MIT CSAIL  
 > **Hội nghị xuất bản:** *ACM SIGMOD International Conference on Management of Data (SIGMOD '15)*, Melbourne, Australia  
-> **Tài liệu đối chiếu:** [`paper/sigmod_spark_sql.pdf`](file:///Users/quandkh/Documents/Research%20Hub/spark_learning/paper/sigmod_spark_sql.pdf) | [`paper/SparkSQL_SIGMOD2015_TiengViet.md`](file:///Users/quandkh/Documents/Research%20Hub/spark_learning/paper/SparkSQL_SIGMOD2015_TiengViet.md)
+> **Tài liệu đối chiếu:** [`SparkSQL_SIGMOD2015_RelationalDataProcessing.pdf`](file:///Users/quandkh/Documents/Research%20Hub/spark_learning/papers/01_spark_engine/SparkSQL_SIGMOD2015_RelationalDataProcessing.pdf) | [`SparkSQL_SIGMOD2015_VN.md`](file:///Users/quandkh/Documents/Research%20Hub/spark_learning/docs/reading_notes/SparkSQL_SIGMOD2015_VN.md)
 
 ---
 
@@ -271,7 +271,7 @@ Mặc dù bài báo SIGMOD 2015 đã đặt nền móng vĩ đại cho Spark SQL
 Bản báo cáo này cung cấp chìa khóa giải thích trực tiếp cấu trúc mã nguồn của các dự án đang triển khai trong Lab:
 
 ### 9.1 GraphFrames (`repos/graphframes`)
-* Trước Spark SQL, GraphX ([`paper/GraphX: A Resilient Distributed Graph System on Spark.pdf`](file:///Users/quandkh/Documents/Research%20Hub/spark_learning/paper/GraphX:%20A%20Resilient%20Distributed%20Graph%20System%20on%20Spark.pdf)) xây dựng đồ thị trên RDD và bảng định tuyến (Routing Tables) rất phức tạp.
+* Trước Spark SQL, GraphX ([`GraphX_OSDI2014_DistributedGraphSystem.pdf`](file:///Users/quandkh/Documents/Research%20Hub/spark_learning/papers/03_graph_processing/GraphX_OSDI2014_DistributedGraphSystem.pdf)) xây dựng đồ thị trên RDD và bảng định tuyến (Routing Tables) rất phức tạp.
 * **GraphFrames chuyển hóa toàn bộ đồ thị thành 2 DataFrames:** đỉnh (`vertices`) và cạnh (`edges`). Toàn bộ các thuật toán cốt lõi như PageRank, Connected Components, và đặc biệt là **Motif Finding** (tìm kiếm mẫu đồ thị con) được quy đổi thành một chuỗi các phép toán `DataFrame.join()` và `DataFrame.filter()`. Nhờ đó, GraphFrames tự động hưởng lợi $100\%$ từ các quy tắc tối ưu hóa và sinh mã của Catalyst mà không cần tự xây dựng optimizer riêng!
 
 ### 9.2 Titian (`repos/titian-spark-provenance`) vs. PRISM (`repos/prism-spark-provenance`)
