@@ -23,13 +23,21 @@ data/
 *.avro
 communities/
 *.crc
+spark-warehouse/
+derby.log
 
 # Reference materials & heavy assets
 self-study books/
-"Mini - Prj/"
+Mini - Prj/
 
-# External cloned research repos
+# External cloned research repos & local toolchains
 repos/
+tools/
+
+# Scala / sbt build artifacts
+target/
+project/target/
+*.class
 
 # Local IDE config & spark checkpoints
 .vscode/
@@ -37,3 +45,6 @@ repos/
 *.swp
 .spark_checkpoints/
 physdocx/
+
+# Personal notes
+tài liệu phụ/CAREER_ROADMAP_100M_SYSTEMS_ENGINEER.md

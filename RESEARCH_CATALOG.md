@@ -1,0 +1,55 @@
+
+# BẢN ĐỒ ÁNH XẠ NGHIÊN CỨU: PAPER ⟷ REPO
+
+> **Nguyên tắc cốt lõi của Nhóm nghiên cứu:**
+>
+> 1. Những repo nào không có bài báo khoa học ➔ **Không nghiên cứu**.
+> 2. Chỉ tập trung vào nghiên cứu và đọc các bài báo, ưu tiên tuyệt đối các bài báo có kho mã nguồn mở khả thi (Paper-First & Code-Backed).
+
+---
+
+## 1. Trọng tâm nghiên cứu hiện tại (SOTA Active: Spark 4.1 & Graph)
+
+| STT | Bài báo khoa học (Paper) | Kho mã nguồn (Repository) | Trọng tâm & Đóng góp |
+| :----------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **01** | **Fine-Grained Data Provenance Through User-Defined Functions in Spark***Muhammad Ali Gulzar*ACM Symposium on Cloud Computing (**SoCC '26**)DOI: [10.1145/3828161.3857899](https://doi.org/10.1145/3828161.3857899)<br>File: [`paper/PRISM.pdf`](paper/PRISM.pdf) | [`repos/prism-spark-provenance`](repos/prism-spark-provenance)*(SEED-VT / Virginia Tech)* | • Provenance cấp trường (cell-level) và phân tách Data vs Control Flow qua Python AST rewrite.• Thuật toán xếp hạng ảnh hưởng O(n) vi phân.• Tích hợp Spark 4.1 thông qua Catalyst TapExec. |
+| **02** | **Titian: Data Provenance Support in Spark***Matteo Interlandi et al.*VLDB 2016 / PVLDB 9(3)File: [`paper/Data Provenance Support in Spark.pdf`](<paper/Data%20Provenance%20Support%20in%20Spark.pdf>) | [`repos/titian-spark-provenance`](repos/titian-spark-provenance)*(Bản rewrite Spark 4.1)* | • Hệ thống truy vết nguồn gốc cấp dòng (row-level) chuẩn mực trên Spark.• Bản rewrite mới nhất dạng Library trên Spark 4.1 (không cần fork nhân Spark). |
+| **03** | **GraphFrames: An Integrated API for Mixing Graph and Relational Queries***Ankur Dave, Matei Zaharia et al.*GRADES-NDA '16 (SIGMOD Workshop)File: [`paper/graphFrame.pdf`](paper/graphFrame.pdf) | [`repos/graphframes`](repos/graphframes)*(Mã nguồn chính thức)* | • Chuyển đổi toàn bộ giải thuật đồ thị (PageRank, LPA, BFS, Motif finding) thành các truy vấn SQL / Catalyst DataFrame tối ưu hóa phần cứng. |
+
+---
+
+## 2. Di sản đối chiếu (Legacy References: Spark 1.2 / 2.1)
+
+*Được lưu trữ trong [`repos/legacy/`](repos/legacy/) nhằm mục đích đối chứng và hiểu lịch sử phát triển của nhóm tác giả GS. Muhammad Ali Gulzar / Prof. Miryung Kim. Đóng băng mã nguồn, không phát triển thêm trên nền này.*
+
+| Paper | Repo trong `repos/legacy/` | Ghi chú kỹ thuật |
+| :-------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------- |
+| **BigDebug: Debugging Primitives for Interactive Big Data Processing**ACM/IEEE ICSE 2016File: [`paper/BigDebug.pdf`](paper/BigDebug.pdf) | [`repos/legacy/BigDebug-legacy`](repos/legacy/BigDebug-legacy) | Fork Spark 1.2 cung cấp breakpoint theo thời gian thực và record-level crash localization. |
+| **BigSift: Automated Fault Localization for Big Data Analytics**ACM SoCC 2017 / FSE 2018File: [`paper/BigSift_SoCC2017.pdf`](paper/BigSift_SoCC2017.pdf) | [`repos/legacy/bigdebug-bigsift-demo`](repos/legacy/bigdebug-bigsift-demo) | Tự động hóa khoanh vùng lỗi dữ liệu dựa trên Delta Debugging kết hợp với Titian. |
+| **Titian (Original Fork)**VLDB 2016 | [`repos/legacy/titian-2015-legacy`](repos/legacy/titian-2015-legacy) | Bản fork Spark 1.2.1 can thiệp trực tiếp vào RDD Iterator. |
+
+---
+
+## 3. Lý thuyết nền tảng (Foundational Theory & Systems Architecture)
+
+| Lĩnh vực | Bài báo trong `paper/` | Tác giả & Ý nghĩa đối với đề tài |
+| :------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **View Updates & Datalog** | • [`Birds- Programming view update strategies in datalog.pdf`](<paper/Birds-%20Programming%20view%20update%20strategies%20in%20datalog.pdf>)• [`Toward Recursive View Update Strategies on Relations.pdf`](<paper/Toward%20Recursive%20View%20Update%20Strategies%20on%20Relations.pdf>) | **TS. Trần Văn Đặng et al.**Cung cấp nền tảng toán học về phép biến đổi hai chiều (Bidirectional Transformations) và cập nhật khung nhìn đệ quy trên Datalog. Mối liên hệ đối ngẫu mật thiết với Data Provenance. |
+| **Distributed Graph Processing** | • [`GraphX: A Resilient Distributed Graph System on Spark.pdf`](<paper/GraphX:%20A%20Resilient%20Distributed%20Graph%20System%20on%20Spark.pdf>)• [`k-core_paper.pdf`](paper/k-core_paper.pdf) | **Reynold Xin, Ion Stoica et al.**Hệ thống đồ thị thế hệ 1 trên RDD. Làm thước đo so sánh trực tiếp khi đánh giá GraphFrames. |
+| **Spark Core & Relational Optimizer** | • [`Resilient Distributed Datasets: A Fault-Tolerant Abstraction...`](<paper/Resilient%20Distributed%20Datasets:%20A%20Fault-Tolerant%20Abstraction%20for%20In-Memory%20Computing.pdf>)<br>• [`sigmod_spark_sql.pdf`](paper/sigmod_spark_sql.pdf)<br>*(Báo cáo: [`docs/reports/SPARK_DEEP_RESEARCH_REPORT.md`](docs/reports/SPARK_DEEP_RESEARCH_REPORT.md), [`docs/reports/spark_sql_dataframe_vs_rdd_and_titian_lineage.md`](docs/reports/spark_sql_dataframe_vs_rdd_and_titian_lineage.md))* | **Matei Zaharia, Michael Armbrust et al.**<br>• Kho mã nguồn gốc: [`repos/spark-1.3.0`](repos/spark-1.3.0) *(Bản tag v1.3.0 chuẩn mực khi công bố tại SIGMOD 2015)*.<br>• Bản đồ ánh xạ mã nguồn: [`docs/architecture/SparkSQL_Codebase_Mapping.md`](docs/architecture/SparkSQL_Codebase_Mapping.md).<br>• Ứng dụng Visualizer tương tác trực quan: [`docs/architecture/spark_execution_visualizer.html`](docs/architecture/spark_execution_visualizer.html).<br>• Cơ chế nền tảng của Spark SQL Engine và bộ tối ưu hóa Catalyst / Tungsten Code Generation. |
+| **Graph / Relational Embeddings** | • [`NIPS-2013-translating-embeddings-for-modeling-multi-relational-data-Paper.pdf`](paper/NIPS-2013-translating-embeddings-for-modeling-multi-relational-data-Paper.pdf) | **Bordes et al. (TransE)**Mô hình biểu diễn thực thể và quan hệ trong không gian vector cho đồ thị tri thức đa quan hệ. |
+| **Spark Engine Evolution (WSCG, AQE, Vectorized & Streaming)** | • [`Neumann_VLDB2011_CompilingQueryPlans.pdf`](paper/Neumann_VLDB2011_CompilingQueryPlans.pdf)<br>• [`SparkAQE_PVLDB2024_AdaptiveQueryExecution.pdf`](paper/SparkAQE_PVLDB2024_AdaptiveQueryExecution.pdf)<br>• [`Photon_SIGMOD2022_LakehouseQueryEngine.pdf`](paper/Photon_SIGMOD2022_LakehouseQueryEngine.pdf)<br>• [`Velox_PVLDB2022_UnifiedExecutionEngine.pdf`](paper/Velox_PVLDB2022_UnifiedExecutionEngine.pdf)<br>• [`DStreams_SOSP2013_DiscretizedStreams.pdf`](paper/DStreams_SOSP2013_DiscretizedStreams.pdf) | • **Thomas Neumann (PVLDB 2011):** Mô hình biên dịch *produce/consume*, nền tảng của Tungsten Whole-Stage Code Generation (Spark 2.x+).<br>• **Maryann Xue, Yingyi Bu, Wenchen Fan, ..., Reynold Xin, Matei Zaharia (PVLDB 2024):** Adaptive Query Execution (AQE) tái tối ưu hóa runtime tại ranh giới Shuffle.<br>• **Alexander Behm et al. (ACM SIGMOD 2022):** Động cơ thực thi Native C++ Vectorized SIMD cho Lakehouse/Spark.<br>• **Pedro Pedreira et al. (PVLDB 2022):** Thư viện thực thi vectorized C++ hợp nhất (lõi của Apache Gluten trên Spark).<br>• **Matei Zaharia et al. (ACM SOSP 2013):** Xử lý luồng D-Streams và cơ chế cắt ngắn phả hệ (*lineage truncation / checkpointing*). |
+| **Data Provenance Systems & Relational Lineage** | • [`Smoke_PVLDB2018_FineGrainedLineage.pdf`](paper/Smoke_PVLDB2018_FineGrainedLineage.pdf)<br>• [`RAMP_PVLDB2011_MapReduceProvenance.pdf`](paper/RAMP_PVLDB2011_MapReduceProvenance.pdf)<br>• [`ProvSQL_PVLDB2018_ProvenancePostgreSQL.pdf`](paper/ProvSQL_PVLDB2018_ProvenancePostgreSQL.pdf)<br>• [`OneProvenance_PVLDB2023_QueryEventLogs.pdf`](paper/OneProvenance_PVLDB2023_QueryEventLogs.pdf) | • **Fotis Psallidas, Eugene Wu (PVLDB 2018, Ref [28] của PRISM):** Nhúng ghi nhận fine-grained lineage trực tiếp vào toán tử vật lý biên dịch với cấu trúc write-optimized; tham chiếu cốt lõi cho Catalyst-Aware / WSCG Lineage.<br>• **Hyunjung Park, Robert Ikeda, Jennifer Widom (PVLDB 2011, Ref [26] của PRISM):** Tiền bối trực tiếp của Titian về wrapper-based provenance trong MapReduce.<br>• **Pierre Senellart et al. (PVLDB 2018, Ref [31] của PRISM):** Hiện thực hóa Provenance Semirings trên PostgreSQL (mã nguồn mở), kết nối với mạch View Update / Datalog.<br>• **Fotis Psallidas et al. (PVLDB 2023, Ref [27] của PRISM):** Khai thác coarse-grained provenance không xâm lấn từ query event logs. |
+
+---
+
+## 4. Bài báo nền tảng cần bổ sung thủ công (Paywalled / Institutional Access)
+
+*Các bài báo đã bình duyệt (peer-reviewed) dưới đây không có link PDF mở truy cập ổn định từ máy chủ gốc; cần tải qua tài khoản thư viện học thuật rồi bổ sung vào `paper/`.*
+
+| Bài báo khoa học (Paper) | Tác giả & Hội nghị / Tạp chí | DOI / Tài nguyên | Ý nghĩa đối với đề tài |
+| :--- | :--- | :--- | :--- |
+| **Provenance Semirings** | Todd J. Green, Grigoris Karvounarakis, Val Tannen (**ACM PODS 2007**) | DOI: `10.1145/1265530.1265535` | Nền tảng toán học chuẩn mực của Relational Provenance, cầu nối trực tiếp với mạch View Update / Datalog của TS. Trần Văn Đặng. |
+| **Provenance in Databases: Why, How, and Where** | James Cheney, Laura Chiticariu, Wang-Chiew Tan (**Foundations & Trends in Databases 2009**) | DOI: `10.1561/1900000006` | Bài khảo sát chuẩn mực về phân loại Why / How / Where provenance và mô hình tính toán. |
+| **FlowDebug: Influence-Based Provenance for Dataflow Applications with Taint Propagation** | Jason Teoh, Muhammad Ali Gulzar, Miryung Kim (**ACM SoCC 2020**) | DOI: `10.1145/3419111.3421292`<br>Repo: `https://github.com/UCLA-SEAL/FlowDebug` | Mắt xích trực tiếp giữa BigSift (2017) và PRISM (2026) trong chuỗi công trình của nhóm tác giả GS. Gulzar. |
+| **Newt: Scalable Lineage Capture for Debugging DISC Analytics** | Dionysios Logothetis, Soumyarupa De, Kenneth Yocum (**ACM SoCC 2013**) | DOI: `10.1145/2523616.2523619` | Tiền bối trực tiếp được Titian (VLDB 2016) đối chiếu hiệu năng và kiến trúc capture. |

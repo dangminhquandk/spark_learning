@@ -1,0 +1,1 @@
+1. Spark SQL không bao giờ thực thi trực tiếp các câu lệnh quan hệ của lập trình viên; nó hoạt động như một Trình biên dịch truy vấn quan hệ (Relational Query Compiler) dựa trên nền tảng khung Catalyst
