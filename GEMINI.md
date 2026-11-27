@@ -53,3 +53,18 @@ Khi tiếp cận bất kỳ bài báo khoa học nào, Agent phải cùng ngư�
   * **Titian (VLDB 2016):** Đã hoàn tất và thực thi kiểm thử thành công trên repo.
   * **Spark SQL (SIGMOD 2015):** Trọng tâm nghiên cứu để trả lời câu hỏi: *DataFrame khác RDD thế nào dưới góc nhìn Spark Engine, và nút thắt cốt tử khi mang ý tưởng phả hệ của Titian sang DataFrame là gì?*
   * **PRISM (ACM SoCC '26):** Đã xuất bản chính thức (`papers/02_provenance_debugging/PRISM_SoCC2026_FineGrainedUDFProvenance.pdf`, repo `repos/prism-spark-provenance`, DOI: `10.1145/3828161.3857899`) — thuộc phạm vi nghiên cứu chính thức, kế tiếp mạch Titian và Spark SQL.
+
+---
+
+## 7. BỐI CẢNH BÀI TOÁN & QUY TRÌNH LÀM VIỆC VỚI THẦY ĐẶNG
+* **Hướng nghiên cứu cốt lõi:** Kiểm thử trên dữ liệu lớn (**Testing on Big Data**) — tập trung vào kiểm thử và gỡ lỗi trên hệ thống phân tán (nhóm 2 người: Quân và anh Tuananh).
+* **Hai bài toán kỹ thuật trung tâm:**
+  1. **Tránh sập cụm (*Worker crash*):** Dữ liệu lớn chạy phân tán trên nhiều node; áp dụng kiểm thử truyền thống dễ gây sập toàn bộ worker.
+  2. **Truy vết lỗi và đầu vào (*Fault & Input localization*):** Dữ liệu nằm rải rác khắp cụm; khi phát sinh lỗi cần định vị chính xác điểm xảy ra lỗi và bản ghi dữ liệu đầu vào gây lỗi.
+* **Kỳ vọng ở giai đoạn hiện tại:**
+  * **Giải trình sâu mã nguồn & Spark Core Diff:** Đọc kỹ code các bài báo nền tảng (ví dụ hướng *BigDebug* của anh Tuananh) để báo cáo rõ luồng chạy hệ thống và chính xác những gì tác giả đã sửa đổi trên lõi Apache Spark.
+  * **Nền tảng để can thiệp trực tiếp:** Nắm chắc cấu trúc codebase và các điểm chèn/hook để khi thầy đề xuất ý tưởng cải tiến, sinh viên biết ngay vị trí và cách sửa trực tiếp vào mã nguồn.
+  * **Ưu tiên tính thực thi (*Runnable-first*):** Đánh giá cao các hướng có đầy đủ cả bài báo lẫn mã nguồn chạy demo/thực nghiệm được.
+* **Thực tế cách làm việc của thầy Đặng:**
+  * Thầy không đọc chi tiết từng dòng code hay từng bài báo mà giao sinh viên tự nghiên cứu, tổng hợp luồng chạy rồi trình bày lại.
+  * Sau khi nắm luồng, thầy giao ý tưởng để sinh viên tự thử nghiệm; nếu kết quả khả thi thì tiếp tục phát triển, không khả thi sẽ chuyển hướng khác.
